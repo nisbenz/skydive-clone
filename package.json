@@ -1,0 +1,58 @@
+{
+  "name": "skyline",
+  "productName": "Skyline",
+  "version": "0.1.0",
+  "description": "Open-source, LLM-agnostic real-time desktop computer-use agent inspired by OpenAI Skydive — live screen streaming, voice & text control, interactive overlays, 40ms reflexes, and two-stage safety guardrails.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/main/index.js",
+  "bin": {
+    "skyline": "./dist/cli/index.js",
+    "skyline-mcp": "./dist/mcp/server.js"
+  },
+  "scripts": {
+    "dev": "npm run build:main && vite",
+    "build:rust": "cargo build --release",
+    "build:main": "tsc -p tsconfig.main.json && npx esbuild src/main/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/main/preload.cjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "build:all": "npm run build:rust && npm run build",
+    "start": "npm run build && env -u ELECTRON_RUN_AS_NODE electron dist/main/index.js",
+    "start:demo": "npm run build && env -u ELECTRON_RUN_AS_NODE electron dist/main/index.js --demo",
+    "mcp": "./target/release/skyline mcp",
+    "mcp-config": "./target/release/skyline mcp-config",
+    "cli": "./target/release/skyline",
+    "doctor": "./target/release/skyline doctor",
+    "monitor": "./target/release/skyline monitor",
+    "demo": "./target/release/skyline demo",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.main.json --noEmit",
+    "test:rust": "cargo test",
+    "test:e2e": "TMPDIR=/tmp node e2e/full-qa.mjs",
+    "test:live": "node e2e/live-desktop-qa.mjs",
+    "test": "vitest run",
+    "test:all": "npm run test:rust && npm test && npm run test:e2e",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.18.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.5.0",
+    "electron": "^36.2.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

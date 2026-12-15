@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+e2e-proof/
+.skyline-monitor/
+.qa-live-proof/
+coverage/
+.env
+.env.local
+*.log
+*.mp4
+.DS_Store
